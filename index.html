@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <title>NULL//PROTOCOL — Facility Escape</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Null Protocol obby game">
+    <canvas id="game" aria-label="Side scrolling facility escape game"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Null Protocol home"><span class="brand-mark">N<span>Ø</span></span><span class="brand-name">NULL<span>//</span>PROTOCOL<small>CONTAINMENT BREACH · 04:17:32</small></span></a>
+      <div class="status"><i class="status-dot"></i> FACILITY STATUS <b>CRITICAL</b></div>
+      <button id="soundBtn" class="icon-button" aria-label="Toggle sound effects" title="Toggle sound">◖))</button>
+    </header>
+
+    <section class="hud" aria-live="polite">
+      <div class="stage-card glass">
+        <div class="eyebrow"><span class="pulse-dot"></span> YOUR PROGRESS</div>
+        <div class="stage-line"><strong id="stageNumber">01</strong><span class="stage-divider">/</span><span id="stageTotal">05</span><span class="stage-name" id="stageName">INTAKE</span></div>
+        <div class="progress-track"><i id="progressFill"></i></div>
+      </div>
+      <div class="objective glass"><span class="objective-icon">⌁</span><div><small>PRIMARY OBJECTIVE</small><strong id="objectiveText">Reach the extraction lift</strong></div><span class="objective-arrow">↗</span></div>
+    </section>
+
+    <div class="chapter-label" id="chapterLabel"><span>SECTOR 01</span><i></i> INTAKE CORRIDOR</div>
+
+    <div class="right-rail">
+      <div class="rail-card glass"><span class="rail-icon">⌖</span><div><small>CHECKPOINT</small><b id="checkpointText">ONLINE</b></div></div>
+      <button id="skipBtn" class="skip-button"><span>SKIP SECTOR</span><b>→</b><small>ONE-TIME OVERRIDE</small></button>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="controls glass"><span class="controls-title">MOVE</span><kbd>A</kbd><kbd>D</kbd><span class="or">or</span><kbd>←</kbd><kbd>→</kbd><span class="control-divider"></span><span class="controls-title">JUMP</span><kbd class="wide">SPACE</kbd><span class="controls-sub">DOUBLE JUMP ENABLED</span></div>
+      <div class="warning"><span class="warning-icon">!</span><span>AVOID ACTIVE LASERS<br><small>CONTACT WILL RESET YOUR POSITION</small></span></div>
+      <div class="build-tag">NØ FACILITY <span>·</span> BUILD 0.4.17</div>
+    </div>
+
+    <div class="touch-controls" aria-label="Touch game controls">
+      <button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button><button data-control="jump" aria-label="Jump">↑</button>
+    </div>
+
+    <div class="overlay" id="introOverlay">
+      <div class="modal glass">
+        <div class="modal-kicker"><span class="pulse-dot"></span> EMERGENCY TRANSMISSION · NODE 09</div>
+        <div class="hero-symbol"><span></span><b>Ø</b><i></i></div>
+        <p class="overline">THE SYSTEM HAS TURNED</p>
+        <h1>GET OUT.<br><span>STAY ALIVE.</span></h1>
+        <p class="intro-copy">The facility AI has sealed every exit. Cross five containment sectors, avoid the defense grid, and reach the extraction lift.</p>
+        <button id="startBtn" class="primary-button"><span>ENTER FACILITY</span><b>↗</b></button>
+        <div class="modal-foot"><span>WASD / ARROWS TO MOVE</span><span>SPACE TO JUMP</span><span>CHECKPOINTS AUTO-SAVE</span></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="victory-overlay" id="victoryOverlay">
+      <div class="victory-card glass"><div class="victory-icon">✓</div><p class="overline">TRANSMISSION RESTORED</p><h2>YOU MADE IT<br><span>OUT ALIVE.</span></h2><p>The facility is contained. For now.</p><button id="replayBtn" class="primary-button"><span>RUN IT AGAIN</span><b>↻</b></button></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
